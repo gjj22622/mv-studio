@@ -1,0 +1,26 @@
+# User projects, media caches, uploads, and rendered outputs (never commit!)
+projects/
+cache/
+exports/
+uploads/
+tmp/
+
+# Media files
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.fcpxml
+*.cube
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
+*.log
+.env

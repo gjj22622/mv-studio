@@ -1,0 +1,32 @@
+{
+  "name": "mv-studio",
+  "version": "1.0.0",
+  "description": "Cross-platform AI MV video editor inspired by Editroom — zero npm dependencies, Node 24 native TypeScript, WebGL2 3D LUT preview, FFT beat sync, dual 9:16/16:9 timeline, FFmpeg broadcast export, and native Streamable HTTP MCP server.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gjj22622/mv-studio.git"
+  },
+  "keywords": [
+    "video-editor",
+    "mv-editor",
+    "nle",
+    "mcp",
+    "ai-agent",
+    "ffmpeg",
+    "webgl2",
+    "beat-detection",
+    "fcpxml",
+    "node24",
+    "typescript"
+  ],
+  "scripts": {
+    "start": "node src/server.ts",
+    "lan": "node src/server.ts --lan",
+    "demo": "node src/server.ts --demo"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
