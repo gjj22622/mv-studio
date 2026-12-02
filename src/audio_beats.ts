@@ -79,7 +79,9 @@ async function decodeMonoFloat32(audioPath: string, sampleRate: number): Promise
       '-f', 'f32le',
       'pipe:1',
     ],
-    { encoding: 'buffer', maxBuffer: 64 * 1024 * 1024 }
+    // f32 單聲道每秒 sampleRate*4 bytes（22050Hz ≈ 86 KB/s）：舊上限 64MB 只撐約 12 分鐘，
+    // 上課錄影、講座這類長音軌會 "stdout maxBuffer length exceeded"。1GB ≈ 3.4 小時。
+    { encoding: 'buffer', maxBuffer: 1024 * 1024 * 1024 }
   );
   const buf = stdout as unknown as Buffer;
   const count = Math.floor(buf.byteLength / 4);
