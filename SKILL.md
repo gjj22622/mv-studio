@@ -25,7 +25,7 @@ trigger: /mv-studio
 - **MV Studio 引擎路徑自動解析順序**（由 `mvctl.mjs` 自動處理，無需寫死）：
   1. `$MV_STUDIO_HOME` / `%MV_STUDIO_HOME%`
   2. `~/tools/mv-studio`
-  3. `C:\Users\gjj22\OneDrive\TBSA理事長機器人\TBSA_2027年度企劃案\MVStudio`
+  3. `C:\Users\gjj22\OneDrive\TBSA理事長機器人\TBSA_2027年度企劃案\90_共用工具\MVStudio`
   4. 新電腦若皆無，執行 `node <MVCTL> ensure --clone` 自動從 `https://github.com/gjj22622/mv-studio.git` 取得（零 `npm install`）。
 - **環境需求**：Node.js 24+、系統 `PATH` 可呼叫 `ffmpeg` 與 `ffprobe`。
 

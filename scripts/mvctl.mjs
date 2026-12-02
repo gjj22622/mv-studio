@@ -72,7 +72,7 @@ function findStudioRoot() {
     path.join(home, 'tools', 'mv-studio'),
     path.join(home, 'mv-studio'),
     path.join(home, 'MVStudio'),
-    'C:\\Users\\gjj22\\OneDrive\\TBSA理事長機器人\\TBSA_2027年度企劃案\\MVStudio',
+    'C:\\Users\\gjj22\\OneDrive\\TBSA理事長機器人\\TBSA_2027年度企劃案\\90_共用工具\\MVStudio',
     path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..'),
   ].filter(Boolean);
 

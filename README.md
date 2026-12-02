@@ -96,6 +96,19 @@ MV Studio 內建符合規範的本機迴路 **Streamable HTTP MCP Server**（僅
 
 ---
 
+## 🧠 給 AI 用的 Skill（團隊版）
+
+`skills/mv-studio/` 是給 Claude Code、Codex 等 AI 的使用手冊，裝好後對 AI 說「用 MV Studio 剪這支片」即可：
+
+```bash
+cp -r skills/mv-studio ~/.claude/skills/   # Claude Code
+cp -r skills/mv-studio ~/.codex/skills/    # Codex
+```
+
+- `SKILL.md`：兩種用法（音樂 MV 對拍＋雙畫幅；長錄影精華版）、已知限制、交付前檢查
+- `scripts/mvctl.mjs`：零依賴控制 CLI（啟動、建案、MCP 工具、算圖）
+- `recipes/lecture_cut.py`：上課／講座／會議錄影挑段落剪精華（先串原聲，再讓每個鏡頭對回原錄影同一秒）
+
 ## ⌨️ 快捷鍵一覽
 
 | 快捷鍵 | 功能 |
