@@ -109,6 +109,10 @@ cp -r skills/mv-studio ~/.codex/skills/    # Codex
 - `scripts/mvctl.mjs`：零依賴控制 CLI（啟動、建案、MCP 工具、算圖）
 - `recipes/lecture_cut.py`：上課／講座／會議錄影挑段落剪精華（先串原聲，再讓每個鏡頭對回原錄影同一秒）
 
+### Flow 生片台帳（`skills/flow-shots/`）
+
+剪輯之前、在 Google Flow 批次生片階段用的零依賴 CLI：提示詞檢查、點數預算、首支試打閘門、防重複扣點、下載入庫驗收（SHA-256／片長／畫幅／黑邊／音軌）、接觸表與導演裁決。它不登入 Google、不呼叫 Flow、不代按扣點。用法見 `skills/flow-shots/SKILL.md`。
+
 ## ⌨️ 快捷鍵一覽
 
 | 快捷鍵 | 功能 |
