@@ -80,6 +80,10 @@ test('入庫擋下：拿錯檔、黑邊、有聲、點數不符', () => {
   assert.equal(r.code, 1);
   assert.match(r.out, /黑邊/);
   assert.match(t.run('review', 'S02', 'pass').out, /--force/);
+  t.run('review', 'S02', 'reject');
+  t.run('submit', 'S02', '--retry');
+  const oneSide = t.clip('side.mp4', 'testsrc', 'scale=1000:720,pad=1280:720:280:0');
+  assert.equal(t.run('ingest', 'S02', oneSide).code, 0, '單側留暗不算黑邊');
   t.run('submit', 'S03');
   assert.match(t.run('ingest', 'S03', t.clip('aud.mp4', 'testsrc2', 'null', true)).out, /音軌/);
 });

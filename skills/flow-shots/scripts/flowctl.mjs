@@ -242,7 +242,7 @@ function probe(file) {
   // 黑邊偵測：取片中 8 格跑 cropdetect
   const r = spawnSync('ffmpeg', ['-hide_banner', '-ss', String(Math.max(0, duration / 2 - 0.2)), '-i', file, '-frames:v', '8', '-vf', 'cropdetect=24:2:0', '-f', 'null', '-'], { encoding: 'utf8' });
   const m = [...String(r.stderr).matchAll(/crop=(\d+):(\d+):(\d+):(\d+)/g)].pop();
-  info.crop = m ? { w: +m[1], h: +m[2] } : null;
+  info.crop = m ? { w: +m[1], h: +m[2], x: +m[3], y: +m[4] } : null;
   return info;
 }
 
@@ -255,7 +255,12 @@ function techCheck(s, info) {
   const wantShort = parseInt(s.resolution, 10);
   if (wantShort && Math.min(info.width, info.height) !== wantShort) fails.push(`解析度短邊 ${Math.min(info.width, info.height)}，預期 ${s.resolution}`);
   if (s.silent && info.hasAudio) fails.push('預期無聲，但檔案帶有音軌');
-  if (info.crop && (info.crop.h < info.height * 0.96 || info.crop.w < info.width * 0.96)) fails.push(`疑似黑邊：有效畫面只有 ${info.crop.w}×${info.crop.h}`);
+  // 黑邊＝相對兩側同時有黑條。只有單側偏暗（例如留給圖卡的暗部）不算。
+  if (info.crop) {
+    const c = info.crop;
+    const both = (a, b, full) => a >= full * 0.02 && b >= full * 0.02;
+    if (both(c.y, info.height - c.y - c.h, info.height) || both(c.x, info.width - c.x - c.w, info.width)) fails.push(`疑似黑邊：有效畫面只有 ${c.w}×${c.h}`);
+  }
   return fails;
 }
 
